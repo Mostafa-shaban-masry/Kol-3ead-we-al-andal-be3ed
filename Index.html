@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🎉 عيد أضحى مبارك | ضحك وعبط مع الزر الهارب 🐪</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #f7b733 0%, #fc4a1a 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .background-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.25;
+            animation: float 10s ease-in-out infinite;
+        }
+
+        .shape:nth-child(1) { width: 220px; height: 220px; background: #f9e547; top: 5%; left: -5%; animation-delay: 0s; }
+        .shape:nth-child(2) { width: 170px; height: 170px; background: #ff9966; top: 70%; right: 5%; animation-delay: 3s; }
+        .shape:nth-child(3) { width: 130px; height: 130px; background: #ff6a88; bottom: 10%; left: 10%; animation-delay: 5s; }
+        .shape:nth-child(4) { width: 90px; height: 90px; background: #ffee99; top: 40%; right: 15%; animation-delay: 7s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(10deg); }
+        }
+
+        .card {
+            background: rgba(255, 248, 225, 0.96);
+            border-radius: 45px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3), 0 0 0 6px #f3b33d, 0 0 0 12px #fff9e8;
+            width: 90%;
+            max-width: 450px;
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h1 {
+            color: #c0392b;
+            font-weight: 900;
+            font-size: 1.9rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 0 #ffdd99;
+        }
+
+        p {
+            font-size: 1.25rem;
+            line-height: 1.7;
+            color: #2c3e2f;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .stage {
+            display: none;
+            width: 100%;
+        }
+
+        .stage.active {
+            display: block;
+            animation: fadePop 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        @keyframes fadePop {
+            from { opacity: 0; transform: scale(0.95) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .btn {
+            background: linear-gradient(95deg, #e67e22, #f39c12);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-family: 'Cairo', sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 12px 8px;
+            transition: all 0.25s;
+            box-shadow: 0 7px 14px rgba(230, 126, 34, 0.4);
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-gold {
+            background: linear-gradient(45deg, #d4af37, #ffd966);
+            color: #5a3e1b;
+        }
+
+        .btn-red {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+        }
+
+        .camel {
+            font-size: 95px;
+            animation: wiggle 1.2s infinite alternate ease;
+            cursor: pointer;
+            margin: 20px auto;
+            display: inline-block;
+        }
+
+        @keyframes wiggle {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        .envelope {
+            font-size: 110px;
+            cursor: pointer;
+            animation: bounceSoft 1s infinite;
+            margin: 20px;
+            display: inline-block;
+        }
+
+        @keyframes bounceSoft {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .paper {
+            background: #fffef7;
+            border-right: 8px solid #f1c40f;
+            border-bottom: 4px solid #f39c12;
+            padding: 20px;
+            border-radius: 25px;
+            margin: 20px 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #b3413a;
+            box-shadow: 0 12px 18px rgba(0,0,0,0.1);
+        }
+
+        .money-gift {
+            background: #fcf3cf;
+            border-radius: 60px;
+            padding: 10px;
+            margin: 10px auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .money-img { font-size: 65px; }
+        .choco-img { font-size: 55px; }
+
+        .floating-items {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 200;
+            overflow: hidden;
+        }
+
+        .floating-item {
+            position: absolute;
+            font-size: 2rem;
+            animation: fallLove 4s linear forwards;
+        }
+
+        @keyframes fallLove {
+            0% { top: -10%; opacity: 1; transform: rotate(0deg); }
+            100% { top: 110%; opacity: 0; transform: rotate(380deg); }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 14px;
+            height: 14px;
+            top: -20px;
+            z-index: 300;
+            animation: confettiRain 3.5s linear forwards;
+        }
+
+        @keyframes confettiRain {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* أزرار المرحلة السادسة التوأم */
+        .dual-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+            position: relative;
+            min-height: 80px;
+        }
+        .reject-btn {
+            position: relative;
+            transition: all 0.2s ease;
+        }
+        .floating-msg {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #ffecb3;
+            color: #b33;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.4rem;
+            z-index: 1000;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+            animation: fadeMsg 1s ease forwards;
+            pointer-events: none;
+        }
+        @keyframes fadeMsg {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+            20% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+            80% { opacity: 1; }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); visibility: hidden; }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+    <div class="floating-items" id="floatingItems"></div>
+
+    <div class="card">
+        <!-- المرحلة 1 -->
+        <div class="stage active" id="stage1">
+            <div class="camel" onclick="nextStage()">🐪✨</div>
+            <h1>🎈 كل عيد أضحى وإنتِ أحلى حاجة 🎈</h1>
+            <p style="font-size: 1rem;">الجمل بيقولك: اضغطي عليا أو الزرار عشان نشوف العيدية الحقيقية!</p>
+            <button class="btn" onclick="nextStage()">🐏 يلا بينا نضحك 🎁</button>
+        </div>
+
+        <!-- المرحلة 2 -->
+        <div class="stage" id="stage2">
+            <h1>📬 ظرف العيد السري</h1>
+            <div class="envelope" onclick="openEnvelopeAndNext()">✉️💌</div>
+            <p>اضغطي على الظرف أو الزرار ... العيدية جاية تستناكِ 😜</p>
+            <button class="btn btn-gold" onclick="openEnvelopeAndNext()">📮 افتح الظرف دلوقتي</button>
+        </div>
+
+        <!-- المرحلة 3 -->
+        <div class="stage" id="stage3">
+            <h1>📜 رسالة من القلب الضاحك</h1>
+            <div class="paper">
+                😂 "كنتِ مستنية فلوس؟ هو أنا بنك؟ بس بصراحة ضحكتك أغلى من أي حاجة. وبعدين مين قال العيدية فلوس بس؟ احنا لسه في الأول!"  
+                <span style="display:block; margin-top:10px;">🐪❤️ بس خلاص... هديكِ حاجة تحفة ف المراحل الجاية.</span>
+            </div>
+            <button class="btn" onclick="nextStage()">🤣 طيب كمل مفاجآت</button>
+        </div>
+
+        <!-- المرحلة 4 (عدلنا النص) -->
+        <div class="stage" id="stage4">
+            <h1 style="color:#d35400;">💞🎉🎊💞</h1>
+            <p style="font-size: 1.4rem; font-weight: bold; color:#b64926;">كللللللللللللل سنه وانت طيب يااااااعم وكل عيد وانت معايا</p>
+            <div id="heartsArea"></div>
+            <button class="btn" onclick="nextStage()">🎈 كملي يا جميلة</button>
+        </div>
+
+        <!-- المرحلة 5 (نص جديد) -->
+        <div class="stage" id="stage5">
+            <h1 style="color:#8e44ad;">💖 أحلى مريوم 💖</h1>
+            <p>أحلي مريوم في الدنيا وإن شاء الله تفضلي فرحانه ومبسوطه والدكتور بتاعنا اللي هنفرح بيه بعد العيد باذن الله وقلب ابيض في اخر 🤍</p>
+            <button class="btn" onclick="nextStage()">😄 يلا نشوف بقى</button>
+        </div>
+
+        <!-- المرحلة 6 (زرارين: قبول ورفض هارب) -->
+        <div class="stage" id="stage6">
+            <h1 style="color:#c0392b;">💬 يلا نشوف كلام علي ايه</h1>
+            <p>يعني بعد كل ده مش ناوية تيجي معايا وورك سبيس بردواا</p>
+            <p style="background:#ffe0b5; border-radius:20px; padding:12px;">خدي بالك لو مجتيش هتندمي انا في المذاكره ماعنديش يما ارحميني براحتك 💥</p>
+            
+            <div class="dual-buttons" id="dualButtonsContainer">
+                <button class="btn btn-gold" id="acceptBtn" onclick="acceptInvitation()">✨ خلاص هاجي معاك متزوقش ✨</button>
+                <button class="btn btn-red reject-btn" id="rejectBtn" onclick="rejectAndRun(event)">😤 عمري ماهنولهالك 😤</button>
+            </div>
+        </div>
+
+        <!-- المرحلة 7 (النهاية) -->
+        <div class="stage" id="stage7">
+            <h1 style="color:#27ae60;">🎉 مبروك عيد الأضحى يا أحلى بنوتة 🎉</h1>
+            <p>في النهاية... ولا تزعلي نفسك على حاجة. خدي عيديتكِ واضحكي كتير 😘</p>
+            <div class="money-gift">
+                <span class="money-img">💵💰</span>
+                <span style="font-size: 2rem; color:#b64516; font-weight: 900;"> 200 جنيه </span>
+                <span class="choco-img">🍫🍫</span>
+            </div>
+            <p style="color:#7d3c1a; background:#fff0cf; border-radius: 40px; padding: 6px;"> 🎁 + قطعة كادبوري dairy milk عشان انتِ تستاهلي الحنين 🍫</p>
+            <button class="btn btn-gold" onclick="location.reload()">✨ خشي بقي عيدي عليا ✨</button>
+        </div>
+    </div>
+
+    <script>
+        let currentStage = 1;
+        const totalStages = 7;
+        let heartsTriggered = false;
+
+        // دالة الانتقال العادية
+        function nextStage() {
+            document.getElementById('stage' + currentStage).classList.remove('active');
+            currentStage++;
+            if (currentStage <= totalStages) {
+                document.getElementById('stage' + currentStage).classList.add('active');
+                // مؤثرات خاصة
+                if (currentStage === 4) startHeartsAndSheep();
+                if (currentStage === 5) createMiniConfetti(12);
+                if (currentStage === totalStages) {
+                    createBigConfetti();
+                    createMiniConfetti(40);
+                }
+            }
+        }
+
+        // فتح الظرف
+        function openEnvelopeAndNext() {
+            if (currentStage !== 2) return;
+            createMiniConfetti(25);
+            nextStage();
+        }
+
+        // القلوب والخرفان للمرحلة 4
+        function startHeartsAndSheep() {
+            if (heartsTriggered) return;
+            heartsTriggered = true;
+            const container = document.getElementById('floatingItems');
+            for (let i = 0; i < 45; i++) {
+                setTimeout(() => {
+                    const item = document.createElement('div');
+                    item.className = 'floating-item';
+                    const options = ['❤️', '🐑', '🐏', '💖', '✨', '🌸', '🐪', '🎈'];
+                    item.innerHTML = options[Math.floor(Math.random() * options.length)];
+                    item.style.left = Math.random() * 100 + 'vw';
+                    item.style.fontSize = (1.5 + Math.random() * 1.5) + 'rem';
+                    item.style.animationDuration = (3 + Math.random() * 2.5) + 's';
+                    container.appendChild(item);
+                    setTimeout(() => item.remove(), 4500);
+                }, i * 100);
+            }
+        }
+
+        // كونفيتي صغير
+        function createMiniConfetti(count = 20) {
+            const colors = ['#ffb347', '#ff6b6b', '#f7d44a', '#6bcb77', '#ff8c42'];
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const conf = document.createElement('div');
+                    conf.className = 'confetti';
+                    conf.style.left = Math.random() * 100 + 'vw';
+                    conf.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    conf.style.width = (8 + Math.random() * 10) + 'px';
+                    conf.style.height = (8 + Math.random() * 12) + 'px';
+                    document.body.appendChild(conf);
+                    setTimeout(() => conf.remove(), 3800);
+                }, i * 40);
+            }
+        }
+
+        function createBigConfetti() {
+            const colors = ['#e67e22', '#f1c40f', '#e74c3c', '#2ecc71', '#9b59b6'];
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const conf = document.createElement('div');
+                    conf.className = 'confetti';
+                    conf.style.left = Math.random() * 100 + 'vw';
+                    conf.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    conf.style.width = (10 + Math.random() * 14) + 'px';
+                    conf.style.height = (10 + Math.random() * 14) + 'px';
+                    document.body.appendChild(conf);
+                    setTimeout(() => conf.remove(), 4500);
+                }, i * 35);
+            }
+        }
+
+        // قبول الدعوة في المرحلة 6 -> الانتقال لآخر مرحلة
+        function acceptInvitation() {
+            if (currentStage !== 6) return;
+            createMiniConfetti(30);
+            nextStage();  // يروح للمرحلة 7
+        }
+
+        // دالة الرفض: تظهر رسالة "متاكدة؟" وتغير مكان الزر
+        function rejectAndRun(event) {
+            if (currentStage !== 6) return;
+            
+            // إظهار رسالة عائمة
+            showFloatingMessage("متاكدة؟");
+            
+            // تغيير مكان الزر بشكل عشوائي داخل حاوية الأزرار
+            const rejectBtn = document.getElementById('rejectBtn');
+            const container = document.getElementById('dualButtonsContainer');
+            if (!rejectBtn || !container) return;
+            
+            // الحصول على أبعاد الحاوية وزر الرفض
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = rejectBtn.getBoundingClientRect();
+            // أقصى إزاحة ممكنة بحيث يبقى الزر داخل الحاوية المرئية
+            const maxLeft = containerRect.width - btnRect.width - 10;
+            const maxTop = containerRect.height - btnRect.height - 10;
+            const randomLeft = Math.max(5, Math.random() * maxLeft);
+            const randomTop = Math.max(5, Math.random() * maxTop);
+            
+            rejectBtn.style.position = 'absolute';
+            rejectBtn.style.left = randomLeft + 'px';
+            rejectBtn.style.top = randomTop + 'px';
+            rejectBtn.style.margin = '0';
+            // نضمن أن الحاوية لها وضع نسبي لتثبيت الزر المطلق
+            container.style.position = 'relative';
+            container.style.minHeight = '120px';
+            
+            // إضافة تأثير اهتزاز صغير للزر
+            rejectBtn.style.transform = 'scale(0.95)';
+            setTimeout(() => { if(rejectBtn) rejectBtn.style.transform = ''; }, 150);
+        }
+
+        // رسالة عائمة "متاكدة؟"
+        function showFloatingMessage(msg) {
+            const div = document.createElement('div');
+            div.className = 'floating-msg';
+            div.innerText = msg;
+            document.body.appendChild(div);
+            setTimeout(() => div.remove(), 1000);
+        }
+
+        // تصدير الدوال للنطاق العام
+        window.nextStage = nextStage;
+        window.openEnvelopeAndNext = openEnvelopeAndNext;
+        window.acceptInvitation = acceptInvitation;
+        window.rejectAndRun = rejectAndRun;
+        
+        // بداية سليمة
+        window.addEventListener('load', () => {
+            for(let i=1; i<=totalStages; i++) {
+                let el = document.getElementById('stage'+i);
+                if(el && i !== currentStage) el.classList.remove('active');
+            }
+            document.getElementById('stage1').classList.add('active');
+            // إعادة ضبط موضع زر الرفض لو تم الدخول للمرحلة 6 مرة أخرى (لن يحدث إلا بإعادة تحميل الصفحة)
+        });
+    </script>
+</body>
+</html>
